@@ -2,11 +2,16 @@
 <manifest>
   <remote name="ford" fetch="https://github.com/" />
 
-  <project path="device/amazon/ford" name="Yanny57/device_amazon_ford" remote="ford" revision="lineage-18.1" />
-  <project path="device/amazon/mt8127-common" name="Yanny57/device_amazon_mt8127-common" remote="ford" revision="lineage-18.1" />
-  <project path="kernel/amazon/mt8127-common" name="Yanny57/kernel_amazon_mt8127-common" remote="ford" revision="lineage-18.1" />
-  <project path="vendor/amazon/mt8127-common" name="Yanny57/vendor_amazon_mt8127-common" remote="ford" revision="lineage-18.1" />
-  <project path="vendor/amazon/ford" name="Yanny57/vendor_amazon_ford" remote="ford" revision="lineage-18.1" />
+  <project path="device/amazon/ford" name="Yanny57/device_amazon_ford" remote="ford" revision="lineage-24.0" />
+  <project path="device/amazon/mt8127-common" name="Yanny57/device_amazon_mt8127-common" remote="ford" revision="lineage-24.0" />
+  <project path="kernel/amazon/mt8127-common" name="Yanny57/kernel_amazon_mt8127-common" remote="ford" revision="lineage-24.0" />
+  <project path="vendor/amazon/mt8127-common" name="Yanny57/vendor_amazon_mt8127-common" remote="ford" revision="lineage-24.0" />
+  <project path="vendor/amazon/ford" name="Yanny57/vendor_amazon_ford" remote="ford" revision="lineage-24.0" />
+
+  <!-- Platform patch base: the Galaxy S2 LOS 24.0 set, then the shared klte set
+       (both pinned), then device/amazon/mt8127-common/patches -->
+  <project path="patches/galaxys2-patches" name="rINanDO/galaxys2-patches" remote="ford" revision="0fe9c2d783d47ba8b5e821fe4667e043417c7880" />
+  <project path="patches/klte-patches" name="Yanny57/klte-patches" remote="ford" revision="4140f64bf8ba95eda64fe2c0e343b082d1d1c7a6" />
 
   <!-- ford kernel must be built with GCC 4.8 (4.9 kernels reset early in boot) -->
   <project path="prebuilts/gcc/linux-x86/arm/arm-eabi-4.8" name="platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.8" groups="pdk,linux,arm" clone-depth="1" remote="aosp" revision="26e93f6af47f7bd3a9beb5c102a5f45e19bfa38a" upstream="master" />
