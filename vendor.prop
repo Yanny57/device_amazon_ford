@@ -97,3 +97,6 @@ ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
 ro.vendor.hwc2on1.client_blended=true
 # MTK sensors HAL stamps events with CLOCK_MONOTONIC; shift them to boot time
 ro.vendor.sensors.monotonic_timestamps=true
+
+# EGL (egl.cfg is no longer read)
+ro.hardware.egl=mali
