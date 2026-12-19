@@ -14,23 +14,22 @@ on the LineageOS 18.1 port in the `lineage-18.1` branches.
 
 Working:
 - Boot, display, GPU (Mali-450, OpenGL ES 2.0)
-- Audio: speaker
+- Audio: speaker, headphone jack, microphone
 - Wi-Fi, Bluetooth
 - Accelerometer and auto-rotate, battery and USB charging
 - Both cameras: preview, photos, video recording with sound
-- Video playback
+- Video playback with MediaTek's hardware decoders (H.264, HEVC, MPEG-4, H.263)
 - adb (with authorization), Android Go (low-RAM) profile
 
 Not tested yet:
-- The microphone (video records an audio track, not yet checked by ear)
-- The headphone jack
-- Charging while powered off
 - GApps
 
 Known issues:
 - SELinux is permissive.
-- Video is encoded and decoded in software. MediaTek's hardware codecs are
-  registered, but the clips tested so far used Android's software codecs.
+- Video recording encodes in software. MediaTek's encoders crash on camera
+  input, so they are left out.
+- No charging screen while powered off. Fire OS has none either: the
+  bootloader never starts the kernel in charging mode.
 - The system WebView is pinned to Chromium 145, the last version that runs on
   an OpenGL ES 2.0 GPU. Don't switch WebView to a newer one.
 - The first boot, and the first boot after an update, take a few minutes.
